@@ -35,7 +35,7 @@ jobs:
               `# Lab 1 Prompts\n\n## My Task\n(Briefly describe the task you chose — e.g., summarizing meeting notes, drafting a bug report, or planning a project step)\n\n## 1. Zero-Shot\n\n## 2. Few-Shot\n\n## 3. Reasoning & Structured Output\n`
             );
             const resultsValue = encodeURIComponent(
-              `# Lab 1 Results\n\n## Option Used\n(Google AI Studio or Gemini Web App)\n\n## Output 1 (Zero-Shot)\n\n## Output 2 (Few-Shot)\n\n## Output 3 (Reasoning & Structured Output)\n\n## Takeaway & Which Worked Best\n`
+              `# Lab 1 Results\n\n## Option Used\n(Google AI Studio, Gemini Web App, or GitHub Copilot Chat in VS Code / Codespaces)\n\n## Output 1 (Zero-Shot)\n\n## Output 2 (Few-Shot)\n\n## Output 3 (Reasoning & Structured Output)\n\n## Takeaway & Which Worked Best\n`
             );
 
             await github.rest.issues.create({
@@ -91,12 +91,13 @@ jobs:
 
             - **Option A — Google AI Studio (Recommended, free, no API key needed):** Go to [aistudio.google.com](https://aistudio.google.com) with a personal Google account and run each prompt in a new chat.
             - **Option B — Gemini Web App:** Go to [gemini.google.com](https://gemini.google.com) and run each prompt in a new chat so earlier responses don't influence the next one.
+            - **Option C — GitHub Copilot Chat (VS Code or Codespaces):** Open Copilot Chat in your editor and click **New Chat (\`+\`)** before running each prompt so earlier turns don't carry over.
 
             [![Create results.md](https://img.shields.io/badge/Create_File-results.md-F97316?style=for-the-badge&logo=github)](https://github.com/${owner}/${repo}/new/main?filename=results.md&value=${resultsValue})
 
             1. Click the orange **Create results.md** button above *(Tip: Right-click → **Open link in new tab**, or middle-click, to keep Issue #1 open).*
             2. Fill in the pre-filled sections:
-               - **Option Used:** Write whether you used Google AI Studio or Gemini Web App.
+               - **Option Used:** Write whether you used Google AI Studio, Gemini Web App, or GitHub Copilot Chat (VS Code / Codespaces).
                - **Output 1, 2 & 3:** Paste the three responses you got back.
                - **Takeaway & Which Worked Best:** Add 2–3 sentences on what improved from Zero-Shot to Few-Shot to Reasoning + Structured Output.
             3. Click **Commit changes...** directly to \`main\`.
