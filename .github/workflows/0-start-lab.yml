@@ -1,0 +1,107 @@
+name: Start Lab 1
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  start:
+    if: github.event.repository.is_template == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Welcome Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+            });
+
+            if (issues.data.length > 0) {
+              console.log('Issue already exists, skipping.');
+              return;
+            }
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            const promptsValue = encodeURIComponent(
+              `# Lab 1 Prompts\n\n## My Task\n(Briefly describe the task you chose — e.g., summarizing meeting notes, drafting a bug report, or planning a project step)\n\n## 1. Zero-Shot\n\n## 2. Few-Shot\n\n## 3. Reasoning & Structured Output\n`
+            );
+            const resultsValue = encodeURIComponent(
+              `# Lab 1 Results\n\n## Option Used\n(Google AI Studio or Gemini Web App)\n\n## Output 1 (Zero-Shot)\n\n## Output 2 (Few-Shot)\n\n## Output 3 (Reasoning & Structured Output)\n\n## Takeaway & Which Worked Best\n`
+            );
+
+            await github.rest.issues.create({
+              owner,
+              repo,
+              title: 'Lab 1: Master User Prompt Techniques',
+              body: `## Welcome to Week 1, Lab 1! 👋
+
+            Follow these two steps right here in your browser:
+
+            ### Step 1: Create \`prompts.md\`
+            Pick **one real task** (for example: turning messy meeting notes into action items, drafting a bug report, or planning your next project step) and write **3 versions** of the prompt.
+
+            [![Create prompts.md](https://img.shields.io/badge/Create_File-prompts.md-025A9C?style=for-the-badge&logo=github)](https://github.com/${owner}/${repo}/new/main?filename=prompts.md&value=${promptsValue})
+            *(Tip: Right-click → **Open link in new tab**, or middle-click, to keep Issue #1 open.)*
+
+            Fill in these **3 sections** inside \`prompts.md\`:
+
+            - **\`## 1. Zero-Shot\`** — Ask the AI cold with no examples or formatting rules.
+              - *Example:* "Summarize these meeting notes for my manager."
+            - **\`## 2. Few-Shot\`** — Give 1–2 short examples of the exact format or tone you want before your request.
+              - *Example:* "Example Input: ... → Example Output: ..."
+            - **\`## 3. Reasoning & Structured Output\`** — Ask the AI to think step-by-step first, then return a strict format (Markdown table, checklist, or JSON), and end with 1 clarifying question.
+
+            Then click **Commit changes...** directly to \`main\`.
+            > **Next:** Head back to the **Issues** tab → **Issue #1** and wait ~15–20 seconds (refresh if needed) to see your automated feedback before starting Step 2.
+
+            <details>
+            <summary><strong>Need inspiration? Click to see a completed example</strong></summary>
+
+            \`\`\`markdown
+            ## 1. Zero-Shot
+            Turn these messy meeting notes into a summary for my team.
+
+            ## 2. Few-Shot
+            Format the summary like this example:
+            Input: "Sam will check the API key Friday. Pricing page still needs copy."
+            Output:
+            - **Owner:** Sam | **Task:** Verify API key | **Due:** Friday
+            - **Owner:** TBD | **Task:** Write pricing page copy | **Due:** TBD
+
+            Now do the same for my notes below: [paste notes]
+
+            ## 3. Reasoning & Structured Output
+            First, list the top 2 blockers or missing details from these notes and why they matter.
+            Next, output an action plan as a Markdown table with columns: Task | Owner | Deadline | Priority.
+            Finally, suggest 1 follow-up question I should ask the team.
+            \`\`\`
+            </details>
+
+            ### Step 2: Create \`results.md\`
+            Run **all 3 prompts** in a fresh chat using **whichever option works best for you**:
+
+            - **Option A — Google AI Studio (Recommended, free, no API key needed):** Go to [aistudio.google.com](https://aistudio.google.com) with a personal Google account and run each prompt in a new chat.
+            - **Option B — Gemini Web App:** Go to [gemini.google.com](https://gemini.google.com) and run each prompt in a new chat so earlier responses don't influence the next one.
+
+            [![Create results.md](https://img.shields.io/badge/Create_File-results.md-F97316?style=for-the-badge&logo=github)](https://github.com/${owner}/${repo}/new/main?filename=results.md&value=${resultsValue})
+
+            1. Click the orange **Create results.md** button above *(Tip: Right-click → **Open link in new tab**, or middle-click, to keep Issue #1 open).*
+            2. Fill in the pre-filled sections:
+               - **Option Used:** Write whether you used Google AI Studio or Gemini Web App.
+               - **Output 1, 2 & 3:** Paste the three responses you got back.
+               - **Takeaway & Which Worked Best:** Add 2–3 sentences on what improved from Zero-Shot to Few-Shot to Reasoning + Structured Output.
+            3. Click **Commit changes...** directly to \`main\`.
+            > **Next:** Head back to **Issue #1** and wait ~15–20 seconds (refresh if needed) to see your **Lab 1 Complete!** feedback.
+
+            Every time you commit, I will automatically check your work and post feedback right here! 🚀
+            `
+            });
